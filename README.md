@@ -35,7 +35,7 @@ a [układ pliku jest opisany niżej](#jak-zbudowany-jest-plik-nsa).
 ### 1. Czego potrzebujesz
 
 - Komputera z Linuksem, który może chodzić całą dobę: NAS, mini PC, stary laptop albo serwer.
-- Około 60 GB wolnego miejsca, najlepiej na SSD. To ostrożny szacunek z zapasem na archiwum i indeks.
+- Około 50 GB wolnego miejsca, najlepiej na SSD. Gotowa baza zajmuje 28 GB, a na czas importu dochodzi archiwum, ponad 9 GB.
 - 4 GB RAM.
 - Dockera z wtyczką Compose. Jeśli go nie masz, zainstaluj według
   [oficjalnej instrukcji](https://docs.docker.com/engine/install/) i sprawdź:
@@ -71,8 +71,8 @@ docker compose up -d --build
 Otwórz <http://127.0.0.1:8420>. Kropka w prawym górnym rogu pokazuje, co się dzieje:
 pobieranie, czytanie spraw, import i ewentualne błędy.
 
-Pierwszy raz trwa długo: najpierw ściąga się ponad 9 GB, potem importują się orzeczenia. Zarezerwuj
-kilka godzin, na słabszym sprzęcie całą noc. Szukać można już w trakcie, w tym, co zdążyło wejść.
+Najpierw ściąga się ponad 9 GB, potem importują się orzeczenia. Na domowym NAS-ie z dyskiem NVMe trwało to
+około 2 godzin, na wolniejszym sprzęcie licz więcej. Szukać można już w trakcie, w tym, co zdążyło wejść.
 
 **Nie restartuj kontenera `updater` podczas importu.** Nic się nie zepsuje, ale zacznie plik od początku.
 
