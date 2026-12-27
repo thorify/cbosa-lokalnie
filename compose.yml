@@ -1,0 +1,27 @@
+name: cbosa
+x-base: &base
+  build: .
+  image: cbosa:local
+  user: "${PUID:-1000}:${PGID:-1000}"
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - ${DATA_DIR:-./data}:/data
+services:
+  web:
+    <<: *base
+    ports:
+      - "${BIND:-127.0.0.1}:${PORT:-8420}:8000"
+    mem_limit: 1g
+  updater:
+    <<: *base
+    command: ["python", "-m", "app.updater"]
+    environment:
+      CHECK_HOURS: "${CHECK_HOURS:-6}"
+      QUIET_DAYS: "${QUIET_DAYS:-14}"
+      KEEP_ARCHIVES: "${KEEP_ARCHIVES:-0}"
+    mem_limit: 2g
+    cpu_shares: 256

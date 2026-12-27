@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orzeczenia NSA i WSA</title>
+<script src="theme.js"></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<header>
+  <a class="brand" href="#" aria-label="Orzeczenia, strona startowa"><span aria-hidden="true">§</span>Orzeczenia</a>
+  <form id="f" role="search">
+    <div class="line">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+      <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search"
+        placeholder="Słowa lub sygnatura" aria-label="Szukaj w orzeczeniach">
+      <button class="go">Szukaj</button>
+    </div>
+    <details id="filters">
+      <summary>Filtry<span id="fcount"></span></summary>
+      <div class="filters">
+        <label>Sąd <select name="sad" id="sad"><option value="">wszystkie</option><option value="WSA">wszystkie WSA</option></select></label>
+        <label>Rodzaj <select name="rodzaj"><option value="">każdy</option><option>Wyrok</option><option>Postanowienie</option><option>Uchwała</option><option>Zarządzenie</option></select></label>
+        <label>Wynik <select name="wynik"><option value="">każdy</option><option>uchylono</option><option>oddalono</option><option>odrzucono</option><option>umorzono</option><option>stwierdzono nieważność</option></select></label>
+        <span class="years"><label>Lata <input name="od" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="od" aria-label="Od roku"></label><span aria-hidden="true">–</span><input name="do" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="do" aria-label="Do roku"></span>
+        <label><select name="sort" aria-label="Kolejność"><option value="trafnosc">najtrafniejsze</option><option value="najnowsze">najnowsze</option><option value="najstarsze">najstarsze</option></select></label>
+        <label class="chk"><input type="checkbox" name="odmiana" checked> Odmiany słów</label>
+        <button id="clear" type="button" hidden>Wyczyść</button>
+      </div>
+    </details>
+  </form>
+  <div class="tools">
+    <button id="status" type="button" aria-expanded="false" aria-controls="panel"><i></i><span>Łączę…</span></button>
+    <button id="theme" type="button">
+      <svg class="t-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path class="fill" d="M10 3.5a6.5 6.5 0 0 1 0 13z"/></svg>
+      <svg class="t-light" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.400 1.400M14.600 14.600 16 16M4 16l1.400-1.400M14.600 5.400 16 4"/></svg>
+      <svg class="t-dark" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.800A7 7 0 0 1 8.200 3.5a7 7 0 1 0 8.300 8.300z"/></svg>
+    </button>
+  </div>
+  <section id="panel" aria-label="Stan bazy" hidden></section>
+</header>
+<main>
+  <section id="list" aria-live="polite"></section>
+  <article id="doc" tabindex="-1"></article>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
